@@ -152,7 +152,7 @@ function buildPrintView() {
   meta.append(
     createPrintField('Nomor invoice', getText('invoiceNumber')),
     createPrintField('Tanggal terbit', formatDate(invoiceDate.value)),
-    createPrintField('Mata uang', 'Rupiah (IDR)'),
+    createPrintField('Mata uang', currencyInput.selectedOptions[0]?.textContent || currencyInput.value),
   );
   header.append(titleWrap, meta);
 
@@ -209,7 +209,7 @@ function buildPrintView() {
   terms.className = 'print-payment-terms';
   terms.innerHTML = '<span>Nomor rekening</span>';
   const termsValue = document.createElement('strong');
-  termsValue.textContent = 'BCA 555-509-3058 a/n ROHMAD ADITYA';
+  termsValue.textContent = getText('paymentTerms');
   terms.appendChild(termsValue);
   notes.append(notesTitle, notesText, terms);
 
