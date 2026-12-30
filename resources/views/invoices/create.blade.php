@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Buat Invoice Baru')
+@section('body_class', 'has-sticky-action-bar')
 
 @section('content')
   <form id="invoiceForm" class="invoice-card" method="POST" action="{{ route('invoices.store') }}">
@@ -30,6 +31,16 @@
   </form>
 @endsection
 
+@push('sticky')
+  <div class="sticky-action-bar" role="region" aria-label="Total tagihan dan simpan">
+    <div class="sticky-action-total">
+      <span>Total tagihan</span>
+      <strong id="stickyTotalValue">Rp 0</strong>
+    </div>
+    <button type="submit" form="invoiceForm" class="button button-primary">Simpan Invoice</button>
+  </div>
+@endpush
+
 @push('scripts')
-  <script src="{{ asset('js/invoice-form.js') }}"></script>
+  <script src="{{ asset('js/invoice-form.js') }}?v={{ filemtime(public_path('js/invoice-form.js')) }}"></script>
 @endpush

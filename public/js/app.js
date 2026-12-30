@@ -44,13 +44,48 @@
     });
   }
 
+  function syncOverlayLock() {
+    const anyOpen = Boolean(document.querySelector('.modal-backdrop.is-open, .sheet-backdrop.is-open'));
+    document.body.classList.toggle('has-overlay', anyOpen);
+  }
+
   // Flash alert dismiss
   document.addEventListener('click', function (event) {
     const closeBtn = event.target.closest('.alert-close');
-    if (closeBtn) {
+    if (closeBtn && !closeBtn.hasAttribute('data-sheet-close')) {
       closeBtn.closest('.alert')?.remove();
     }
   });
+
+  // Bottom Sheets / Mobile Drawers
+  function openSheet(sheetId) {
+    const sheet = document.getElementById(sheetId);
+    if (!sheet) return;
+    closeAllSheets();
+    sheet.classList.add('is-open');
+    sheet.setAttribute('aria-hidden', 'false');
+    document.querySelectorAll(`[data-sheet-open="${sheetId}"]`).forEach((btn) => {
+      btn.setAttribute('aria-expanded', 'true');
+    });
+    syncOverlayLock();
+  }
+
+  function closeAllSheets() {
+    document.querySelectorAll('.sheet-backdrop.is-open').forEach((sheet) => {
+      sheet.classList.remove('is-open');
+      sheet.setAttribute('aria-hidden', 'true');
+      const id = sheet.getAttribute('id');
+      if (id) {
+        document.querySelectorAll(`[data-sheet-open="${id}"]`).forEach((btn) => {
+          btn.setAttribute('aria-expanded', 'false');
+        });
+      }
+    });
+    syncOverlayLock();
+  }
+
+  window.openSheet = openSheet;
+  window.closeAllSheets = closeAllSheets;
 
   // Delete confirmation modal
   const modal = document.getElementById('deleteModal');
@@ -60,6 +95,7 @@
 
   function openDeleteModal(options) {
     if (!modal || !modalForm) return;
+    closeAllSheets();
     if (modalTitle) {
       modalTitle.textContent = options.label || 'invoice ini';
     }
@@ -67,6 +103,7 @@
     activeAjaxDelete = options.ajax ? options : null;
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
+    syncOverlayLock();
   }
 
   function closeDeleteModal() {
@@ -74,11 +111,34 @@
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
     activeAjaxDelete = null;
+    syncOverlayLock();
   }
 
   window.openDeleteModal = openDeleteModal;
 
   document.addEventListener('click', function (event) {
+    const sheetTrigger = event.target.closest('[data-sheet-open]');
+    if (sheetTrigger) {
+      event.preventDefault();
+      openSheet(sheetTrigger.getAttribute('data-sheet-open'));
+      return;
+    }
+
+    if (event.target.closest('[data-sheet-close]') || event.target.classList.contains('sheet-backdrop')) {
+      closeAllSheets();
+      return;
+    }
+
+    const filterToggle = event.target.closest('[data-filter-toggle]');
+    if (filterToggle) {
+      const accordion = filterToggle.closest('.filter-accordion');
+      if (accordion) {
+        const isOpen = accordion.classList.toggle('is-open');
+        filterToggle.setAttribute('aria-expanded', String(isOpen));
+      }
+      return;
+    }
+
     const trigger = event.target.closest('[data-delete-url]');
     if (trigger) {
       event.preventDefault();
@@ -96,8 +156,12 @@
   });
 
   document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape' && modal?.classList.contains('is-open')) {
-      closeDeleteModal();
+    if (event.key === 'Escape') {
+      if (modal?.classList.contains('is-open')) {
+        closeDeleteModal();
+      } else {
+        closeAllSheets();
+      }
     }
   });
 

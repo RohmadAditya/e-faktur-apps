@@ -61,41 +61,64 @@
       </div>
     </div>
 
-    <div class="filter-bar">
-      <label class="field">
-        <span>Status</span>
-        <select id="filterStatus" class="js-select2" data-allow-clear="true" data-placeholder="Semua status" data-hide-search="true">
-          <option value="">Semua status</option>
-          @foreach ($statusOptions as $value => $label)
-            <option value="{{ $value }}">{{ $label }}</option>
-          @endforeach
-        </select>
-      </label>
+    <div class="filter-accordion">
+      <button type="button" class="filter-toggle" data-filter-toggle aria-expanded="false" aria-controls="invoiceFilterBar">
+        <span class="filter-toggle-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+          </svg>
+          <span>Filter Data</span>
+          <span id="activeFilterCount" class="filter-count"></span>
+        </span>
+        <svg class="filter-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
 
-      <label class="field">
-        <span>Mata uang</span>
-        <select id="filterCurrency" class="js-select2" data-allow-clear="true" data-placeholder="Semua mata uang" data-hide-search="true">
-          <option value="">Semua mata uang</option>
-          @foreach ($currencies as $code => $label)
-            <option value="{{ $code }}">{{ $label }}</option>
-          @endforeach
-        </select>
-      </label>
+      <div id="invoiceFilterBar" class="filter-bar">
+        <label class="field">
+          <span>Status</span>
+          <select id="filterStatus" class="js-select2" data-allow-clear="true" data-placeholder="Semua status" data-hide-search="true">
+            <option value="">Semua status</option>
+            @foreach ($statusOptions as $value => $label)
+              <option value="{{ $value }}">{{ $label }}</option>
+            @endforeach
+          </select>
+        </label>
 
-      <label class="field">
-        <span>Dari tanggal</span>
-        <input id="filterDateFrom" type="date" />
-      </label>
+        <label class="field">
+          <span>Mata uang</span>
+          <select id="filterCurrency" class="js-select2" data-allow-clear="true" data-placeholder="Semua mata uang" data-hide-search="true">
+            <option value="">Semua mata uang</option>
+            @foreach ($currencies as $code => $label)
+              <option value="{{ $code }}">{{ $label }}</option>
+            @endforeach
+          </select>
+        </label>
 
-      <label class="field">
-        <span>Sampai tanggal</span>
-        <input id="filterDateTo" type="date" />
-      </label>
+        <label class="field">
+          <span>Dari tanggal</span>
+          <input id="filterDateFrom" type="date" />
+        </label>
 
-      <button id="resetFiltersBtn" type="button" class="button button-ghost">Reset Filter</button>
+        <label class="field">
+          <span>Sampai tanggal</span>
+          <input id="filterDateTo" type="date" />
+        </label>
+
+        <button id="resetFiltersBtn" type="button" class="button button-ghost">Reset Filter</button>
+      </div>
     </div>
 
     <div class="table-section">
+      <p class="scroll-hint">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+        <span>Geser tabel ke kanan untuk melihat kolom lainnya. Kolom No. Invoice tetap di-pin.</span>
+      </p>
+
       <table id="invoicesTable" class="display" style="width: 100%;" data-url="{{ route('invoices.data') }}">
         <thead>
           <tr>
@@ -126,6 +149,16 @@
       const $filterCurrency = $('#filterCurrency');
       const $filterDateFrom = $('#filterDateFrom');
       const $filterDateTo = $('#filterDateTo');
+      const $activeFilterCount = $('#activeFilterCount');
+
+      function updateFilterBadge() {
+        let count = 0;
+        if ($filterStatus.val()) count++;
+        if ($filterCurrency.val()) count++;
+        if ($filterDateFrom.val()) count++;
+        if ($filterDateTo.val()) count++;
+        $activeFilterCount.text(count > 0 ? String(count) : '');
+      }
 
       function updateStats(stats) {
         if (!stats) return;
@@ -274,6 +307,7 @@
       });
 
       function reloadTable() {
+        updateFilterBadge();
         dataTable.ajax.reload();
       }
 
@@ -287,6 +321,7 @@
         $filterCurrency.val('').trigger('change.select2');
         $filterDateFrom.val('');
         $filterDateTo.val('');
+        updateFilterBadge();
         dataTable.search('').draw();
       });
 
@@ -300,21 +335,8 @@
         );
         dataTable.ajax.reload(null, false);
       });
+
+      updateFilterBadge();
     })(window.jQuery);
   </script>
-  <style>
-    .dt-top, .dt-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .dt-bottom { margin-top: 6px; }
-    @media (max-width: 760px) {
-      .dt-top, .dt-bottom { align-items: stretch; flex-direction: column; }
-      .dataTables_wrapper .dataTables_filter { text-align: left; }
-      .dataTables_wrapper .dataTables_filter label { width: 100%; }
-    }
-  </style>
 @endpush

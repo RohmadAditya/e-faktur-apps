@@ -27,7 +27,7 @@
 
         <label class="field {{ $errors->has('email') ? 'has-error' : '' }}">
           <span>Email login</span>
-          <input name="email" type="email" value="{{ old('email', $user->email) }}" required />
+          <input name="email" type="email" inputmode="email" value="{{ old('email', $user->email) }}" required />
           @error('email')
             <small class="field-error">{{ $message }}</small>
           @enderror

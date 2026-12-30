@@ -14,6 +14,7 @@
   const subtotalValue = document.querySelector('#subtotalValue');
   const taxValue = document.querySelector('#taxValue');
   const totalValue = document.querySelector('#totalValue');
+  const stickyTotalValue = document.querySelector('#stickyTotalValue');
 
   function formatCurrency(value) {
     const currency = currencyInput?.value || 'IDR';
@@ -83,9 +84,13 @@
 
   function updateSummary() {
     const { subtotal, tax, total } = getTotals();
+    const formattedTotal = formatCurrency(total);
     subtotalValue.textContent = formatCurrency(subtotal);
     taxValue.textContent = formatCurrency(tax);
-    totalValue.textContent = formatCurrency(total);
+    totalValue.textContent = formattedTotal;
+    if (stickyTotalValue) {
+      stickyTotalValue.textContent = formattedTotal;
+    }
   }
 
   function updateTaxControl() {
@@ -111,10 +116,10 @@
     row.className = 'item-row';
     row.innerHTML = `
       <td class="row-number">${index + 1}</td>
-      <td><input class="item-description" name="items[${index}][description]" type="text" placeholder="Nama jasa / pekerjaan" required /></td>
-      <td><input class="item-quantity" name="items[${index}][quantity]" type="number" min="0.01" step="0.01" value="1" aria-label="Kuantitas" required /></td>
-      <td><input class="item-price" name="items[${index}][unit_price]" type="number" min="0" step="any" value="0" aria-label="Harga satuan" required /></td>
-      <td class="item-amount">${formatCurrency(0)}</td>
+      <td class="item-cell-desc" data-label="Nama jasa / pekerjaan"><input class="item-description" name="items[${index}][description]" type="text" placeholder="Nama jasa / pekerjaan" required /></td>
+      <td class="item-cell-qty" data-label="Kuantitas"><input class="item-quantity" name="items[${index}][quantity]" type="number" min="0.01" step="0.01" value="1" aria-label="Kuantitas" inputmode="decimal" required /></td>
+      <td class="item-cell-price" data-label="Harga satuan"><input class="item-price" name="items[${index}][unit_price]" type="number" min="0" step="any" value="0" aria-label="Harga satuan" inputmode="decimal" required /></td>
+      <td class="item-amount" data-label="Jumlah">${formatCurrency(0)}</td>
       <td class="action-column"><button class="remove-item" type="button" aria-label="Hapus item">&times;</button></td>
     `;
     itemsBody.appendChild(row);

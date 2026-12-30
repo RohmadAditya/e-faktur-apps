@@ -157,7 +157,7 @@
     </button>
   </div>
 
-  <div class="table-wrap">
+  <div class="table-wrap items-table-wrap">
     <table class="items-table">
       <thead>
         <tr>
@@ -173,16 +173,16 @@
         @foreach ($rows as $index => $item)
           <tr class="item-row">
             <td class="row-number">{{ $index + 1 }}</td>
-            <td>
+            <td class="item-cell-desc" data-label="Nama jasa / pekerjaan">
               <input class="item-description" name="items[{{ $index }}][description]" type="text" value="{{ $item['description'] ?? '' }}" placeholder="Contoh: Desain logo" required />
             </td>
-            <td>
-              <input class="item-quantity" name="items[{{ $index }}][quantity]" type="number" min="0.01" step="0.01" value="{{ $item['quantity'] ?? 1 }}" aria-label="Kuantitas" required />
+            <td class="item-cell-qty" data-label="Kuantitas">
+              <input class="item-quantity" name="items[{{ $index }}][quantity]" type="number" min="0.01" step="0.01" value="{{ $item['quantity'] ?? 1 }}" aria-label="Kuantitas" inputmode="decimal" required />
             </td>
-            <td>
-              <input class="item-price" name="items[{{ $index }}][unit_price]" type="number" min="0" step="any" value="{{ $item['unit_price'] ?? 0 }}" aria-label="Harga satuan" required />
+            <td class="item-cell-price" data-label="Harga satuan">
+              <input class="item-price" name="items[{{ $index }}][unit_price]" type="number" min="0" step="any" value="{{ $item['unit_price'] ?? 0 }}" aria-label="Harga satuan" inputmode="decimal" required />
             </td>
-            <td class="item-amount">Rp 0</td>
+            <td class="item-amount" data-label="Jumlah">Rp 0</td>
             <td class="action-column">
               <button class="remove-item" type="button" aria-label="Hapus item">&times;</button>
             </td>
@@ -227,7 +227,7 @@
         <span>Kenakan PPN</span>
       </label>
       <label class="tax-rate-label" for="taxRate">
-        <input id="taxRate" name="tax_rate" type="number" min="0" max="100" step="0.01" value="{{ $taxRateValue }}" {{ $includeTaxChecked ? '' : 'disabled' }} />%
+        <input id="taxRate" name="tax_rate" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="{{ $taxRateValue }}" {{ $includeTaxChecked ? '' : 'disabled' }} />%
       </label>
       <strong id="taxValue">Rp 0</strong>
     </div>

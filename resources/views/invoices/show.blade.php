@@ -6,7 +6,7 @@
   <div class="detail-toolbar">
     <a href="{{ route('invoices.index') }}" class="button button-ghost button-sm">&larr; Kembali ke Daftar</a>
 
-    <div class="button-row">
+    <div class="detail-actions">
       <form method="POST" action="{{ route('invoices.status', $invoice) }}" class="detail-status-form">
         @csrf
         @method('PATCH')
@@ -18,18 +18,26 @@
         <button type="submit" class="button button-secondary button-sm">Update Status</button>
       </form>
 
-      <a href="{{ route('invoices.edit', $invoice) }}" class="button button-secondary button-sm">Edit</a>
-      <form method="POST" action="{{ route('invoices.duplicate', $invoice) }}" style="display: inline;">
-        @csrf
-        <button type="submit" class="button button-ghost button-sm">Duplikasi</button>
-      </form>
-      <a href="{{ route('invoices.print', $invoice) }}" target="_blank" rel="noopener" class="button button-ghost button-sm">Cetak A4</a>
-      <a href="{{ route('invoices.pdf', $invoice) }}" class="button button-primary button-sm">Download PDF</a>
-      <button type="button" class="button button-danger button-sm"
-        data-delete-url="{{ route('invoices.destroy', $invoice) }}"
-        data-delete-label="{{ $invoice->invoice_number }}">
-        Hapus
-      </button>
+      <div class="detail-primary-actions">
+        <a href="{{ route('invoices.pdf', $invoice) }}" class="button button-primary button-sm">Download PDF</a>
+        <a href="{{ route('invoices.edit', $invoice) }}" class="button button-secondary button-sm">Edit</a>
+        <button type="button" class="button button-ghost button-sm detail-more-trigger" data-sheet-open="detailActionsSheet" aria-controls="detailActionsSheet" aria-expanded="false">
+          Aksi Lainnya
+        </button>
+      </div>
+
+      <div class="detail-secondary-actions">
+        <form method="POST" action="{{ route('invoices.duplicate', $invoice) }}" style="display: inline;">
+          @csrf
+          <button type="submit" class="button button-ghost button-sm">Duplikasi</button>
+        </form>
+        <a href="{{ route('invoices.print', $invoice) }}" target="_blank" rel="noopener" class="button button-ghost button-sm">Cetak A4</a>
+        <button type="button" class="button button-danger button-sm"
+          data-delete-url="{{ route('invoices.destroy', $invoice) }}"
+          data-delete-label="{{ $invoice->invoice_number }}">
+          Hapus
+        </button>
+      </div>
     </div>
   </div>
 
@@ -129,3 +137,52 @@
     </section>
   </article>
 @endsection
+
+@push('sheets')
+  <div id="detailActionsSheet" class="sheet-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="detailActionsTitle">
+    <div class="sheet-panel">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <h3 id="detailActionsTitle">Aksi Lainnya</h3>
+        <button type="button" class="alert-close" data-sheet-close aria-label="Tutup">&times;</button>
+      </div>
+
+      <div class="sheet-menu">
+        <form method="POST" action="{{ route('invoices.duplicate', $invoice) }}">
+          @csrf
+          <button type="submit" class="sheet-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>Duplikasi ke Draft Baru</span>
+          </button>
+        </form>
+
+        <a href="{{ route('invoices.print', $invoice) }}" target="_blank" rel="noopener" class="sheet-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span>Cetak A4</span>
+        </a>
+
+        <div class="sheet-divider" aria-hidden="true"></div>
+
+        <button type="button" class="sheet-item is-danger"
+          data-delete-url="{{ route('invoices.destroy', $invoice) }}"
+          data-delete-label="{{ $invoice->invoice_number }}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+            <path d="M10 11v6"></path>
+            <path d="M14 11v6"></path>
+            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+          </svg>
+          <span>Hapus Permanen</span>
+        </button>
+      </div>
+    </div>
+  </div>
+@endpush

@@ -83,7 +83,7 @@
 
         <label class="field {{ $errors->has('default_tax_rate') ? 'has-error' : '' }}">
           <span>Tarif PPN default (%)</span>
-          <input name="default_tax_rate" type="number" min="0" max="100" step="0.01" value="{{ old('default_tax_rate', $setting->default_tax_rate) }}" required />
+          <input name="default_tax_rate" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="{{ old('default_tax_rate', $setting->default_tax_rate) }}" required />
           @error('default_tax_rate')
             <small class="field-error">{{ $message }}</small>
           @enderror

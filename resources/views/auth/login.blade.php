@@ -28,7 +28,7 @@
 
         <label class="field {{ $errors->has('email') ? 'has-error' : '' }}">
           <span>Email</span>
-          <input type="email" name="email" value="{{ old('email') }}" placeholder="nama@email.com" autocomplete="username" required autofocus />
+          <input type="email" name="email" value="{{ old('email') }}" placeholder="nama@email.com" autocomplete="username" inputmode="email" required autofocus />
         </label>
 
         <label class="field {{ $errors->has('password') ? 'has-error' : '' }}">
