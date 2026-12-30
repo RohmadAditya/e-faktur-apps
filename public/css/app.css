@@ -210,10 +210,19 @@ a {
 .app-header h1 {
   margin: 0;
   color: var(--ink);
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.auth-brand-name {
+  display: block;
+  color: var(--ink);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
 }
 
 .mobile-header-user {
@@ -1780,7 +1789,7 @@ table.dataTable tbody td.dataTables_empty {
 
   .brand-mark { width: 36px; height: 36px; font-size: 14px; border-radius: 10px; }
   .app-header .eyebrow { font-size: 9.5px; }
-  .app-header h1 { font-size: 17px; }
+  .app-header h1 { font-size: 19px; }
   .app-nav { display: none; }
 
   .mobile-header-user {
@@ -2126,6 +2135,8 @@ table.dataTable tbody td.dataTables_empty {
   .bottom-nav-item.is-create .bottom-nav-icon {
     width: 58px;
     height: 58px;
+    flex: 0 0 auto;
+    aspect-ratio: 1 / 1;
     margin-top: -24px;
     border-radius: 50%;
     border: 4px solid var(--surface);
@@ -2134,9 +2145,14 @@ table.dataTable tbody td.dataTables_empty {
     box-shadow: 0 6px 18px var(--primary-glow), 0 2px 6px rgba(15, 23, 42, 0.12);
   }
 
+  .bottom-nav-item.is-create span:last-child {
+    line-height: 1.1;
+  }
+
   .bottom-nav-item.is-create svg {
     width: 27px;
     height: 27px;
+    flex: 0 0 auto;
   }
 
   .bottom-nav-item.is-create.active .bottom-nav-icon {
@@ -2150,23 +2166,29 @@ table.dataTable tbody td.dataTables_empty {
     animation: fabTapPop 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  /* Avoid center FAB colliding with sticky Save bar on create/edit pages */
+  /* Keep center FAB perfectly circular and clear of sticky Save bar on create/edit pages */
+  body.has-sticky-action-bar .bottom-nav-item.is-create {
+    height: 60px;
+    padding: 3px 4px 1px;
+    gap: 3px;
+    justify-content: flex-end;
+    font-size: 11px;
+  }
   body.has-sticky-action-bar .bottom-nav-item.is-create .bottom-nav-icon {
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 auto;
+    aspect-ratio: 1 / 1;
     margin-top: 0;
     border: 0;
     box-shadow: 0 4px 12px var(--primary-glow);
   }
-  body.has-sticky-action-bar .bottom-nav-item.is-create svg {
-    width: 22px;
-    height: 22px;
+  body.has-sticky-action-bar .bottom-nav-item.is-create.active .bottom-nav-icon {
+    box-shadow: 0 0 0 3px var(--primary-soft), 0 4px 12px var(--primary-glow);
   }
-  body.has-sticky-action-bar .bottom-nav-item.is-create {
-    height: 58px;
-    padding: 4px 4px 2px;
-    gap: 2px;
-    justify-content: center;
+  body.has-sticky-action-bar .bottom-nav-item.is-create svg {
+    width: 21px;
+    height: 21px;
   }
 
   /* Page Footer */

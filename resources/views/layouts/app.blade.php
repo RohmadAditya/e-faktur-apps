@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#059669" />
   <meta name="csrf-token" content="{{ csrf_token() }}" />
-  <title>@yield('title', config('app.name')) | {{ config('app.name') }}</title>
+  <title>@yield('title', 'e-faktur') | e-faktur</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" />
   @stack('styles')
   <link rel="stylesheet" href="{{ asset('css/app.css') }}?v={{ filemtime(public_path('css/app.css')) }}" />
@@ -20,10 +20,9 @@
   <main class="page-shell">
     <header class="app-header">
       <a href="{{ route('invoices.index') }}" class="brand-lockup">
-        <div class="brand-mark">IN</div>
+        <div class="brand-mark">EF</div>
         <div class="brand-copy">
-          <p class="eyebrow">APLIKASI INVOICE FREELANCER</p>
-          <h1>Invoice</h1>
+          <h1>e-faktur</h1>
         </div>
       </a>
 
@@ -82,7 +81,7 @@
 
       @yield('content')
 
-      <p class="page-footer">Invoice freelancer sederhana <span>•</span> Untuk kebutuhan administrasi internal</p>
+      <p class="page-footer">e-faktur</p>
     </div>
   </main>
 

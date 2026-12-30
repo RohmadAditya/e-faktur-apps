@@ -6,11 +6,8 @@
   <section class="auth-card">
     <div class="auth-header">
       <div class="brand-lockup">
-        <div class="brand-mark">IN</div>
-        <div>
-          <p class="eyebrow">APLIKASI INVOICE FREELANCER</p>
-          <span class="muted">Administrasi Invoice</span>
-        </div>
+        <div class="brand-mark">EF</div>
+        <span class="auth-brand-name">e-faktur</span>
       </div>
       <h1>Masuk ke akun Anda</h1>
       <p class="muted">Kelola, cetak, dan unduh PDF invoice jasa dengan aman.</p>

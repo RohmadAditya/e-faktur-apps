@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#059669" />
-  <title>Cetak {{ $invoice->invoice_number }} | {{ config('app.name') }}</title>
+  <title>Cetak {{ $invoice->invoice_number }} | e-faktur</title>
   <link rel="stylesheet" href="{{ asset('css/print.css') }}?v={{ filemtime(public_path('css/print.css')) }}" />
 </head>
 <body>
