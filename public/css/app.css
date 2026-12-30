@@ -170,24 +170,8 @@ a {
 .brand-lockup {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
   text-decoration: none;
   min-width: 0;
-}
-
-.brand-mark {
-  display: grid;
-  width: 40px;
-  height: 40px;
-  place-items: center;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--primary-light), var(--primary-dark));
-  color: #ffffff;
-  font-weight: 800;
-  font-size: 15px;
-  letter-spacing: -0.04em;
-  flex: 0 0 auto;
-  box-shadow: 0 4px 12px var(--primary-glow);
 }
 
 .brand-copy {
@@ -1787,7 +1771,6 @@ table.dataTable tbody td.dataTables_empty {
     padding: 2px 0;
   }
 
-  .brand-mark { width: 36px; height: 36px; font-size: 14px; border-radius: 10px; }
   .app-header .eyebrow { font-size: 9.5px; }
   .app-header h1 { font-size: 19px; }
   .app-nav { display: none; }

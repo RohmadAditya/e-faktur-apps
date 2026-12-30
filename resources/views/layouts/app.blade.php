@@ -20,7 +20,6 @@
   <main class="page-shell">
     <header class="app-header">
       <a href="{{ route('invoices.index') }}" class="brand-lockup">
-        <div class="brand-mark">EF</div>
         <div class="brand-copy">
           <h1>e-faktur</h1>
         </div>

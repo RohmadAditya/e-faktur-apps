@@ -6,7 +6,6 @@
   <section class="auth-card">
     <div class="auth-header">
       <div class="brand-lockup">
-        <div class="brand-mark">EF</div>
         <span class="auth-brand-name">e-faktur</span>
       </div>
       <h1>Masuk ke akun Anda</h1>
