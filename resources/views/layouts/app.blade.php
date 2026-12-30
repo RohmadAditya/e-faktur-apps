@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#4f46e5" />
+  <meta name="theme-color" content="#059669" />
   <meta name="csrf-token" content="{{ csrf_token() }}" />
   <title>@yield('title', config('app.name')) | {{ config('app.name') }}</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" />
@@ -14,6 +14,7 @@
   @php
     $currentUser = auth()->user();
     $userInitial = mb_strtoupper(mb_substr($currentUser->name ?? 'U', 0, 1));
+    $isMoreActive = request()->routeIs('settings.*', 'profile.*');
   @endphp
 
   <main class="page-shell">
@@ -55,39 +56,41 @@
       </nav>
     </header>
 
-    <div id="ajaxAlertContainer"></div>
+    <div class="page-content">
+      <div id="ajaxAlertContainer"></div>
 
-    @if (session('status'))
-      <div class="alert alert-success" role="status">
-        <span>{{ session('status') }}</span>
-        <button type="button" class="alert-close" aria-label="Tutup">&times;</button>
-      </div>
-    @endif
-
-    @if ($errors->any())
-      <div class="alert alert-error" role="alert">
-        <div>
-          <strong>Periksa kembali data yang diisi:</strong>
-          <ul>
-            @foreach ($errors->all() as $error)
-              <li>{{ $error }}</li>
-            @endforeach
-          </ul>
+      @if (session('status'))
+        <div class="alert alert-success" role="status">
+          <span>{{ session('status') }}</span>
+          <button type="button" class="alert-close" aria-label="Tutup">&times;</button>
         </div>
-        <button type="button" class="alert-close" aria-label="Tutup">&times;</button>
-      </div>
-    @endif
+      @endif
 
-    @yield('content')
+      @if ($errors->any())
+        <div class="alert alert-error" role="alert">
+          <div>
+            <strong>Periksa kembali data yang diisi:</strong>
+            <ul>
+              @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+              @endforeach
+            </ul>
+          </div>
+          <button type="button" class="alert-close" aria-label="Tutup">&times;</button>
+        </div>
+      @endif
 
-    <p class="page-footer">Invoice freelancer sederhana <span>•</span> Untuk kebutuhan administrasi internal</p>
+      @yield('content')
+
+      <p class="page-footer">Invoice freelancer sederhana <span>•</span> Untuk kebutuhan administrasi internal</p>
+    </div>
   </main>
 
   @stack('sticky')
 
-  {{-- Mobile Bottom Navigation Bar --}}
+  {{-- Mobile Bottom Navigation Bar (3 items, prominent center "Buat") --}}
   <nav class="bottom-nav" aria-label="Navigasi mobile">
-    <a href="{{ route('invoices.index') }}" class="bottom-nav-item {{ request()->routeIs('invoices.index', 'invoices.show', 'invoices.edit') ? 'active' : '' }}">
+    <a href="{{ route('invoices.index') }}" class="bottom-nav-item {{ request()->routeIs('invoices.index', 'invoices.show', 'invoices.edit') ? 'active' : '' }}" data-nav-animate>
       <span class="bottom-nav-icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -100,9 +103,9 @@
       <span>Invoice</span>
     </a>
 
-    <a href="{{ route('invoices.create') }}" class="bottom-nav-item is-create {{ request()->routeIs('invoices.create') ? 'active' : '' }}">
+    <a href="{{ route('invoices.create') }}" class="bottom-nav-item is-create {{ request()->routeIs('invoices.create') ? 'active' : '' }}" data-nav-animate aria-label="Buat invoice baru">
       <span class="bottom-nav-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="12" y1="5" x2="12" y2="19"></line>
           <line x1="5" y1="12" x2="19" y2="12"></line>
         </svg>
@@ -110,44 +113,25 @@
       <span>Buat</span>
     </a>
 
-    <a href="{{ route('settings.edit') }}" class="bottom-nav-item {{ request()->routeIs('settings.*') ? 'active' : '' }}">
+    <button type="button" class="bottom-nav-item {{ $isMoreActive ? 'active' : '' }}" data-sheet-open="moreDrawer" data-nav-animate aria-controls="moreDrawer" aria-expanded="false">
       <span class="bottom-nav-icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="3"></circle>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-        </svg>
-      </span>
-      <span>Pengaturan</span>
-    </a>
-
-    <a href="{{ route('profile.edit') }}" class="bottom-nav-item {{ request()->routeIs('profile.*') ? 'active' : '' }}">
-      <span class="bottom-nav-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-          <circle cx="12" cy="7" r="4"></circle>
-        </svg>
-      </span>
-      <span>Profil</span>
-    </a>
-
-    <button type="button" class="bottom-nav-item" data-sheet-open="moreDrawer" aria-controls="moreDrawer" aria-expanded="false">
-      <span class="bottom-nav-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="1.2"></circle>
-          <circle cx="19" cy="12" r="1.2"></circle>
-          <circle cx="5" cy="12" r="1.2"></circle>
+          <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
         </svg>
       </span>
       <span>Lainnya</span>
     </button>
   </nav>
 
-  {{-- Mobile "Lainnya" Drawer (Bottom Sheet) --}}
+  {{-- Mobile "Lainnya" Drawer (Bottom Sheet: Profil, Pengaturan, Keluar) --}}
   <div id="moreDrawer" class="sheet-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="moreDrawerTitle">
     <div class="sheet-panel">
       <div class="sheet-handle" aria-hidden="true"></div>
       <div class="sheet-header">
-        <h3 id="moreDrawerTitle">Akun &amp; Menu Lainnya</h3>
+        <h3 id="moreDrawerTitle">Menu Lainnya</h3>
         <button type="button" class="alert-close" data-sheet-close aria-label="Tutup">&times;</button>
       </div>
 
@@ -161,34 +145,35 @@
       </div>
 
       <div class="sheet-menu">
-        <a href="{{ route('invoices.index') }}" class="sheet-item">
+        <a href="{{ route('profile.edit') }}" class="sheet-item {{ request()->routeIs('profile.*') ? 'active' : '' }}" data-nav-animate>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-            <polyline points="14 2 14 8 20 8"></polyline>
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
           </svg>
-          <span>Daftar Invoice</span>
+          <span>Profil &amp; Password</span>
         </a>
-        <a href="{{ route('invoices.create') }}" class="sheet-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="12" y1="8" x2="12" y2="16"></line>
-            <line x1="8" y1="12" x2="16" y2="12"></line>
-          </svg>
-          <span>Buat Invoice Baru</span>
-        </a>
-        <a href="{{ route('settings.edit') }}" class="sheet-item">
+        <a href="{{ route('settings.edit') }}" class="sheet-item {{ request()->routeIs('settings.*') ? 'active' : '' }}" data-nav-animate>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="3"></circle>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
           </svg>
           <span>Pengaturan Default</span>
         </a>
-        <a href="{{ route('profile.edit') }}" class="sheet-item">
+        <div class="sheet-divider" aria-hidden="true"></div>
+        <a href="{{ route('invoices.index') }}" class="sheet-item {{ request()->routeIs('invoices.index') ? 'active' : '' }}" data-nav-animate>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-            <circle cx="12" cy="7" r="4"></circle>
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
           </svg>
-          <span>Profil &amp; Password</span>
+          <span>Daftar Invoice</span>
+        </a>
+        <a href="{{ route('invoices.create') }}" class="sheet-item {{ request()->routeIs('invoices.create') ? 'active' : '' }}" data-nav-animate>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+          </svg>
+          <span>Buat Invoice Baru</span>
         </a>
         <div class="sheet-divider" aria-hidden="true"></div>
         <form method="POST" action="{{ route('logout') }}">

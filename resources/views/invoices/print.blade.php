@@ -2,9 +2,10 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#059669" />
   <title>Cetak {{ $invoice->invoice_number }} | {{ config('app.name') }}</title>
-  <link rel="stylesheet" href="{{ asset('css/print.css') }}" />
+  <link rel="stylesheet" href="{{ asset('css/print.css') }}?v={{ filemtime(public_path('css/print.css')) }}" />
 </head>
 <body>
   <div class="print-toolbar no-print">
@@ -12,7 +13,7 @@
     <div class="print-toolbar-actions">
       <a href="{{ route('invoices.show', $invoice) }}" class="toolbar-btn">&larr; Kembali</a>
       <a href="{{ route('invoices.pdf', $invoice) }}" class="toolbar-btn">Download PDF</a>
-      <button type="button" class="toolbar-btn toolbar-btn-primary" onclick="window.print()">Cetak / Save as PDF</button>
+      <button type="button" class="toolbar-btn toolbar-btn-primary" onclick="window.print()">Cetak A4</button>
     </div>
   </div>
 
@@ -56,28 +57,31 @@
 
       <section class="print-items-section">
         <h2 class="print-section-title">Rincian jasa / pekerjaan</h2>
-        <table class="print-items-table">
-          <thead>
-            <tr>
-              <th class="print-col-number">No.</th>
-              <th>Deskripsi</th>
-              <th class="print-col-quantity">Kuantitas</th>
-              <th class="print-col-money">Harga satuan</th>
-              <th class="print-col-money">Jumlah</th>
-            </tr>
-          </thead>
-          <tbody>
-            @foreach ($invoice->items as $index => $item)
+        <p class="print-scroll-hint no-print">Geser tabel ke kanan untuk melihat seluruh kolom.</p>
+        <div class="print-table-wrap">
+          <table class="print-items-table">
+            <thead>
               <tr>
-                <td>{{ $index + 1 }}</td>
-                <td>{{ $item->description }}</td>
-                <td class="print-number">{{ $item->formattedQuantity() }}</td>
-                <td class="print-money">{{ $item->formattedUnitPrice($invoice->currency) }}</td>
-                <td class="print-money">{{ $item->formattedLineTotal($invoice->currency) }}</td>
+                <th class="print-col-number">No.</th>
+                <th>Deskripsi</th>
+                <th class="print-col-quantity">Kuantitas</th>
+                <th class="print-col-money">Harga satuan</th>
+                <th class="print-col-money">Jumlah</th>
               </tr>
-            @endforeach
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              @foreach ($invoice->items as $index => $item)
+                <tr>
+                  <td>{{ $index + 1 }}</td>
+                  <td>{{ $item->description }}</td>
+                  <td class="print-number">{{ $item->formattedQuantity() }}</td>
+                  <td class="print-money">{{ $item->formattedUnitPrice($invoice->currency) }}</td>
+                  <td class="print-money">{{ $item->formattedLineTotal($invoice->currency) }}</td>
+                </tr>
+              @endforeach
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <div class="print-closing">

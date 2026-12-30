@@ -11,7 +11,7 @@
 
     body {
       font-family: "DejaVu Sans", sans-serif;
-      color: #17212b;
+      color: #0f172a;
       font-size: 10px;
       line-height: 1.45;
       margin: 0;
@@ -24,7 +24,7 @@
     }
 
     .header-table {
-      border-bottom: 3px solid #1e3545;
+      border-bottom: 3px solid #0f172a;
       padding-bottom: 14px;
       margin-bottom: 18px;
     }
@@ -36,7 +36,7 @@
 
     .eyebrow {
       margin: 0 0 4px 0;
-      color: #087f80;
+      color: #059669;
       font-size: 8px;
       font-weight: bold;
       letter-spacing: 1.2px;
@@ -45,7 +45,7 @@
 
     .doc-title {
       margin: 0;
-      color: #1e3545;
+      color: #0f172a;
       font-size: 27px;
       font-weight: bold;
       line-height: 1;
@@ -68,19 +68,19 @@
     }
 
     .meta-value {
-      color: #1e3545;
+      color: #0f172a;
       font-size: 9.5px;
       font-weight: bold;
     }
 
     .meta-number {
-      color: #087f80;
+      color: #059669;
       font-size: 13px;
       font-weight: bold;
     }
 
     .parties-table {
-      border-bottom: 1px solid #d7e0e3;
+      border-bottom: 1px solid #e2e8f0;
       margin-bottom: 18px;
       page-break-inside: avoid;
     }
@@ -97,7 +97,7 @@
 
     .party-name {
       margin: 0 0 4px 0;
-      color: #1e3545;
+      color: #0f172a;
       font-size: 12.5px;
       font-weight: bold;
     }
@@ -116,7 +116,7 @@
 
     .section-title {
       margin: 0 0 8px 0;
-      color: #1e3545;
+      color: #0f172a;
       font-size: 10.5px;
       font-weight: bold;
     }
@@ -132,9 +132,9 @@
 
     .items-table th {
       padding: 7px 6px;
-      background-color: #edf5f4;
-      border-bottom: 1px solid #aebdc2;
-      color: #3f565f;
+      background-color: #ecfdf5;
+      border-bottom: 1px solid #a7f3d0;
+      color: #047857;
       font-size: 7.5px;
       font-weight: bold;
       text-transform: uppercase;
@@ -144,7 +144,7 @@
 
     .items-table td {
       padding: 8px 6px;
-      border-bottom: 1px solid #dfe6e8;
+      border-bottom: 1px solid #e2e8f0;
       vertical-align: top;
       font-size: 9.5px;
       word-wrap: break-word;
@@ -193,14 +193,14 @@
     }
 
     .payment-value {
-      color: #1e3545;
+      color: #0f172a;
       font-size: 9.5px;
       font-weight: bold;
     }
 
     .summary-box {
-      border: 1px solid #b8d9d5;
-      background-color: #f2f9f8;
+      border: 1px solid #a7f3d0;
+      background-color: #ecfdf5;
       padding: 12px 14px;
     }
 
@@ -213,28 +213,28 @@
 
     .summary-table td.val {
       text-align: right;
-      color: #1e3545;
+      color: #0f172a;
       font-weight: bold;
       white-space: nowrap;
     }
 
     .summary-total td {
       padding-top: 9px;
-      border-top: 1px solid #bad8d4;
-      color: #1e3545;
+      border-top: 1px solid #a7f3d0;
+      color: #0f172a;
       font-size: 10.5px;
       font-weight: bold;
     }
 
     .summary-total td.val {
-      color: #056466;
+      color: #047857;
       font-size: 13.5px;
     }
 
     .footer {
       margin-top: 26px;
       padding-top: 10px;
-      border-top: 1px solid #d7e0e3;
+      border-top: 1px solid #e2e8f0;
       color: #53636c;
       font-size: 8.5px;
       font-weight: bold;

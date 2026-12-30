@@ -49,6 +49,59 @@
     document.body.classList.toggle('has-overlay', anyOpen);
   }
 
+  // Tactile tap animation & smooth page switch transition
+  const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const pageContent = document.querySelector('.page-content');
+
+  function triggerTapAnimation(element) {
+    if (!element) return;
+    element.classList.remove('is-tapped');
+    // Force reflow so rapid taps replay animation
+    void element.offsetWidth;
+    element.classList.add('is-tapped');
+    window.setTimeout(() => element.classList.remove('is-tapped'), 320);
+  }
+
+  document.addEventListener('click', function (event) {
+    const navTarget = event.target.closest('[data-nav-animate], .app-nav .nav-link');
+    if (navTarget) {
+      triggerTapAnimation(navTarget);
+
+      // Smooth fade-out before navigating to same-origin internal page
+      if (
+        !prefersReducedMotion &&
+        pageContent &&
+        navTarget.tagName === 'A' &&
+        !event.defaultPrevented &&
+        event.button === 0 &&
+        !event.metaKey &&
+        !event.ctrlKey &&
+        !event.shiftKey &&
+        !event.altKey &&
+        navTarget.target !== '_blank'
+      ) {
+        const href = navTarget.getAttribute('href');
+        if (href && href !== '#' && !href.startsWith('javascript:')) {
+          const destUrl = new URL(href, window.location.href);
+          if (destUrl.origin === window.location.origin && destUrl.href !== window.location.href) {
+            event.preventDefault();
+            closeAllSheets();
+            pageContent.classList.add('is-leaving');
+            window.setTimeout(() => {
+              window.location.href = destUrl.href;
+            }, 140);
+            return;
+          }
+        }
+      }
+    }
+  });
+
+  // Restore visibility if coming back via browser bfcache
+  window.addEventListener('pageshow', function () {
+    pageContent?.classList.remove('is-leaving');
+  });
+
   // Flash alert dismiss
   document.addEventListener('click', function (event) {
     const closeBtn = event.target.closest('.alert-close');
