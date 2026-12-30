@@ -87,16 +87,17 @@ class Invoice extends Model
             $query->where('currency', (string) $filters['currency']);
         }
 
-        if (! empty($filters['date_from'])) {
+        if (! empty($filters['date_from']) && preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $filters['date_from']) === 1) {
             $query->whereDate('invoice_date', '>=', (string) $filters['date_from']);
         }
 
-        if (! empty($filters['date_to'])) {
+        if (! empty($filters['date_to']) && preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $filters['date_to']) === 1) {
             $query->whereDate('invoice_date', '<=', (string) $filters['date_to']);
         }
 
         if (! empty($filters['search'])) {
-            $term = '%'.trim((string) $filters['search']).'%';
+            $escaped = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], trim((string) $filters['search']));
+            $term = '%'.$escaped.'%';
             $query->where(function (Builder $subQuery) use ($term): void {
                 $subQuery
                     ->where('invoice_number', 'like', $term)

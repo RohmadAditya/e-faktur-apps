@@ -13,6 +13,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -22,10 +23,12 @@ class InvoiceController extends Controller
         private readonly InvoiceService $invoiceService,
     ) {}
 
-    public function index(): View
+    public function index(Request $request): View
     {
+        $userScope = Invoice::query()->where('user_id', $request->user()->id);
+
         return view('invoices.index', [
-            'stats' => $this->invoiceService->getSummaryStats(),
+            'stats' => $this->invoiceService->getSummaryStats($userScope),
             'statusOptions' => InvoiceStatus::options(),
             'currencies' => config('invoice.currencies'),
         ]);
@@ -38,7 +41,8 @@ class InvoiceController extends Controller
         $length = (int) $request->input('length', 10);
         $length = $length > 0 ? min($length, 100) : 10;
 
-        $recordsTotal = Invoice::query()->count();
+        $baseQuery = Invoice::query()->where('user_id', $request->user()->id);
+        $recordsTotal = (clone $baseQuery)->count();
 
         $searchValue = (string) $request->input('search.value', '');
         $filters = [
@@ -49,7 +53,7 @@ class InvoiceController extends Controller
             'search' => $searchValue,
         ];
 
-        $filteredQuery = Invoice::query()->filter($filters);
+        $filteredQuery = (clone $baseQuery)->filter($filters);
         $recordsFiltered = (clone $filteredQuery)->count();
         $stats = $this->invoiceService->getSummaryStats(clone $filteredQuery);
 
@@ -136,6 +140,7 @@ class InvoiceController extends Controller
 
     public function show(Invoice $invoice): View
     {
+        Gate::authorize('view', $invoice);
         $invoice->load('items');
 
         return view('invoices.show', [
@@ -146,6 +151,7 @@ class InvoiceController extends Controller
 
     public function edit(Invoice $invoice): View
     {
+        Gate::authorize('update', $invoice);
         $invoice->load('items');
         $setting = Setting::current();
 
@@ -159,6 +165,7 @@ class InvoiceController extends Controller
 
     public function update(InvoiceRequest $request, Invoice $invoice): RedirectResponse
     {
+        Gate::authorize('update', $invoice);
         $updated = $this->invoiceService->updateInvoice($invoice, $request->validated());
 
         return redirect()
@@ -168,6 +175,7 @@ class InvoiceController extends Controller
 
     public function updateStatus(InvoiceStatusRequest $request, Invoice $invoice): RedirectResponse
     {
+        Gate::authorize('update', $invoice);
         $status = InvoiceStatus::from($request->validated('status'));
         $invoice->update(['status' => $status]);
 
@@ -178,6 +186,7 @@ class InvoiceController extends Controller
 
     public function duplicate(Request $request, Invoice $invoice): RedirectResponse
     {
+        Gate::authorize('duplicate', $invoice);
         $copy = $this->invoiceService->duplicateInvoice($invoice, $request->user());
 
         return redirect()
@@ -187,6 +196,7 @@ class InvoiceController extends Controller
 
     public function destroy(Request $request, Invoice $invoice): RedirectResponse|JsonResponse
     {
+        Gate::authorize('delete', $invoice);
         $number = $invoice->invoice_number;
         $invoice->delete();
 
@@ -203,6 +213,7 @@ class InvoiceController extends Controller
 
     public function print(Invoice $invoice): View
     {
+        Gate::authorize('print', $invoice);
         $invoice->load('items');
 
         return view('invoices.print', [
@@ -212,6 +223,7 @@ class InvoiceController extends Controller
 
     public function pdf(Invoice $invoice): Response
     {
+        Gate::authorize('pdf', $invoice);
         $invoice->load('items');
         $safeNumber = Str::slug($invoice->invoice_number) ?: 'invoice';
 
